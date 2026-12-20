@@ -3,6 +3,7 @@ mod misc;
 mod property_inspector;
 mod settings;
 mod states;
+mod switch_to_profile;
 
 use crate::{
 	shared::ActionContext,
@@ -67,6 +68,7 @@ pub enum InboundEventType {
 	SendToPropertyInspector(ContextAndPayloadEvent<serde_json::Value>),
 	SendToPlugin(ContextAndPayloadEvent<serde_json::Value>),
 	SwitchProfile(misc::SwitchProfileEvent),
+	SwitchToProfile(switch_to_profile::SwitchToProfileEvent),
 	DeviceBrightness(misc::DeviceBrightnessEvent),
 }
 
@@ -165,6 +167,7 @@ pub async fn process_incoming_message(data: Result<Message, Error>, uuid: &str, 
 			InboundEventType::SendToPropertyInspector(event) => property_inspector::send_to_property_inspector(event).await,
 			InboundEventType::SendToPlugin(_) => Ok(()),
 			InboundEventType::SwitchProfile(event) => misc::switch_profile(event).await,
+			InboundEventType::SwitchToProfile(event) => switch_to_profile::switch_to_profile(uuid, event).await,
 			InboundEventType::DeviceBrightness(event) => misc::device_brightness(event).await,
 		} && !error.to_string().contains("closed connection")
 		{

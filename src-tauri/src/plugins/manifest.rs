@@ -66,6 +66,17 @@ pub struct PluginManifest {
 
 	#[serde(alias = "HasSettingsInterface")]
 	pub has_settings_interface: Option<bool>,
+
+	#[serde(default, alias = "Profiles")]
+	pub profiles: Vec<ManifestProfile>,
+}
+
+/// A profile bundled with a plugin, as declared in its manifest. Only its name is used: it is the
+/// one a plugin may pass to `switchToProfile`.
+#[derive(Deserialize)]
+pub struct ManifestProfile {
+	#[serde(alias = "Name")]
+	pub name: String,
 }
 
 pub fn read_manifest(base_path: &std::path::Path) -> Result<PluginManifest, anyhow::Error> {
